@@ -17,6 +17,8 @@ class Solution(object):
                 case 'R':
                     coord[0] += 1
         return True if coord[0] == 0 and coord[1] == 0 else False
+        return (moves.count('U') == moves.count('D')
+                and moves.count('L') == moves.count('R'))
 
 def main():
     sol = Solution()
