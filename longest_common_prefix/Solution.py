@@ -1,13 +1,32 @@
 from typing import List
 
+
 class Solution(object):
     def longest_common_prefix(self, strs: List[str]):
         """
         Given an array of strings, return the longest common prefix that is shared amongst all strings.
         """
-        return self._longest_common_prefix_for_else(strs)
+        return self._longest_common_prefix_zip(strs)
         return self._longest_common_prefix_all(strs)
+        return self._longest_common_prefix_for_else(strs)
         return self._longest_common_prefix_native(strs)
+
+    def _longest_common_prefix_zip(self, strs: list[str]) -> str:
+        """
+        # zip(*strs) pairs characters column-by-column and automatically stops at the shortest string
+        # the argument-unpacking operator (``*``) passes each string in ``strs`` to ``zip()``
+        # as a separate positional argument
+        #
+        # Note: Because zip(*strs) stops at the shortest word, an empty input list []
+        # or an empty string [""] safely returns "" without needing an upfront guard
+        """
+
+        prefix = []
+        for chars in zip(*strs):
+            if len(set(chars)) > 1:
+                break
+            prefix.append(chars[0])
+        return "".join(prefix)
 
     def _longest_common_prefix_all(self, strs: list[str]) -> str:
         if len(strs) == 0:
