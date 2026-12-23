@@ -3,7 +3,18 @@ class Solution(object):
         """
         Given an array of integers, return whether two numbers sum to a given target, k.
         """
+        return self._two_sum_hash_set(nums, k)
         return self._two_sum_nested(nums, k)
+
+    @staticmethod
+    def _two_sum_hash_set(nums, k):
+        seen = set()
+        for n in nums:
+            compl = k - n
+            if compl in seen:
+                return True
+            seen.add(n)
+        return False
 
     @staticmethod
     def _two_sum_nested(nums, k):
