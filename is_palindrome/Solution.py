@@ -1,22 +1,19 @@
 class Solution(object):
     def is_palindrome(self, s: str):
         """
-            Given a string, return whether or not it forms a palindrome
-            ignoring case and non-alphabetical characters.
-        :param s:
-        :return:
+        Given a string, return whether it forms a palindrome
+        ignoring case and non-alphabetical characters.
         """
-        half = len(s) / 2
         left = 0
         right = len(s) - 1
-        while left < half < right:
+        while left < right:
             if not s[left].isalpha():
                 left += 1
                 continue
             if not s[right].isalpha():
                 right -= 1
                 continue
-            if s[left].upper() != s[right].upper():
+            if s[left].casefold() != s[right].casefold():
                 return False
             left += 1
             right -= 1
