@@ -1,13 +1,32 @@
 from typing import List
 
-from html5lib.treeadapters.sax import prefix
-
-
 class Solution(object):
     def longest_common_prefix(self, strs: List[str]):
         """
         Given an array of strings, return the longest common prefix that is shared amongst all strings.
         """
+        return self._longest_common_prefix_all(strs)
+        return self._longest_common_prefix_native(strs)
+
+    def _longest_common_prefix_all(self, strs: list[str]) -> str:
+        if len(strs) == 0:
+            return ""
+
+        min_len = len(strs[0])
+        for s in strs:
+            min_len = min(min_len, len(s))
+
+        arr = []
+        for idx in range(min_len):
+            char = strs[0][idx]
+            if not all(s[idx] == char for s in strs):
+                break
+            arr.append(char)
+
+        return "".join(arr)
+
+    def _longest_common_prefix_native(self, strs: list[str]) -> str:
+
         if len(strs) == 0:
             return ""
 
