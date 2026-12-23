@@ -15,18 +15,16 @@ class Solution(object):
         for s in strs:
             min_len = min(min_len, len(s))
 
-        idx = 0
-        curr = None
-        arr = list("")
-        while idx < min_len:
+        arr = []
+        for idx in range(min_len):
+            curr = strs[0][idx]
             for s in strs:
                 if curr is None:
                     curr = s[idx]
                 if curr != s[idx]:
                     return "".join(arr)
-            if curr is not None: arr.append(curr)
-            curr = None
-            idx += 1
+            arr.append(curr)
+
         return "".join(arr)
 
 
