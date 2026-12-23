@@ -5,6 +5,7 @@ class Solution(object):
         """
         Given an array of strings, return the longest common prefix that is shared amongst all strings.
         """
+        return self._longest_common_prefix_for_else(strs)
         return self._longest_common_prefix_all(strs)
         return self._longest_common_prefix_native(strs)
 
@@ -25,6 +26,27 @@ class Solution(object):
 
         return "".join(arr)
 
+    def _longest_common_prefix_for_else(self, strs: list[str]) -> str:
+        if len(strs) == 0:
+            return ""
+
+        min_len = len(strs[0])
+        for s in strs:
+            min_len = min(min_len, len(s))
+
+        prefix = []
+        for idx in range(min_len):
+            char = strs[0][idx]
+            for s in strs:
+                if s[idx] != char:
+                    break
+            else:
+                prefix.append(char)
+                continue  # Inner loop succeeded; move to next idx
+            break  # Inner loop broke; exit outer loop too
+
+        return "".join(prefix)
+
     def _longest_common_prefix_native(self, strs: list[str]) -> str:
 
         if len(strs) == 0:
@@ -38,8 +60,6 @@ class Solution(object):
         for idx in range(min_len):
             curr = strs[0][idx]
             for s in strs:
-                if curr is None:
-                    curr = s[idx]
                 if curr != s[idx]:
                     return "".join(arr)
             arr.append(curr)
