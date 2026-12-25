@@ -1,5 +1,29 @@
 class Solution(object):
     def intersection(self, nums1, nums2):
+        return self._intersection_native(nums1, nums2)
+        return self._intersection_opt(nums1, nums2)
+        return self._intersection_naive(nums1, nums2)
+
+    @staticmethod
+    def _intersection_native(nums1, nums2):
+        nums1_set = set(nums1)
+        common = set(nums1_set.intersection(nums2))
+        return list(common)
+
+    @staticmethod
+    def _intersection_opt(nums1, nums2):
+        set_nums1 = set(nums1)
+
+        common = []
+        for value in nums2:
+            if value in set_nums1:
+                common.append(value)
+                set_nums1.remove(value)
+
+        return common
+
+    @staticmethod
+    def _intersection_naive(nums1, nums2):
         """
         Given two integer arrays, return their intersection.
         Note: the intersection is the set of elements that are common to both arrays.
