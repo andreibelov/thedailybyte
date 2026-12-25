@@ -28,8 +28,13 @@ class Solution(object):
             else:
                 positions[character] = index
 
-        min_val = (index for index in positions.values() if index is not None)
-        return min(min_val, default=-1, )
+        val = -1
+        for index in positions.values():
+            if index is not None:
+                val = index
+                break
+
+        return val
 
 
 def first_uniq_char(s):
