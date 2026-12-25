@@ -12,13 +12,9 @@ class Solution(object):
             counts[letter] = counts.get(letter, 0) + 1
 
         for letter in t:
-            if letter not in counts:
+            if (letter not in counts) or (counts[letter] <= 0):
                 return False
-
             counts[letter] -= 1
-
-            if counts[letter] < 0:
-                return False
 
         return True
 
@@ -29,6 +25,7 @@ def main():
         ("cat", "tac", True),
         ("listen", "silent", True),
         ("program", "function", False),
+        ("ab", "aa", False),
         ("ab", "abc", False),
         ("aabb", "aaab", False),
     ]
