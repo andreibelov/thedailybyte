@@ -5,8 +5,35 @@ class ListNode:
 
 
 class Solution(object):
-    def remove_nth_from_end(self, head: ListNode | None, n: int) -> ListNode | None:
-    # def remove_nth_from_end(self, head, n):
+
+    def remove_nth_from_end(self, head, n):
+        return self._remove_nth_from_end_two_ptrs(head, n)
+        return self._remove_nth_from_end_idx(head, n)
+
+    @staticmethod
+    def _remove_nth_from_end_two_ptrs(head: ListNode | None, n: int) -> ListNode | None:
+        dummy = ListNode()
+        dummy.next = head
+
+        fast = dummy
+        slow = dummy
+
+        while n > 0:
+            fast = fast.next
+            n -= 1
+
+        while fast.next is not None:
+            fast = fast.next
+            slow = slow.next
+
+        target = slow.next
+        slow.next = target.next
+        target.next = None
+
+        return dummy.next
+
+    @staticmethod
+    def _remove_nth_from_end_idx(head: ListNode | None, n: int) -> ListNode | None:
         if (n <= 0) or (head is None):
             return head
 
