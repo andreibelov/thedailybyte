@@ -9,6 +9,7 @@ class Solution(object):
     # def remove_nth_from_end(self, head, n):
         if (n <= 0) or (head is None):
             return head
+
         nodes: list[ListNode] = []
 
         curr = head
@@ -17,17 +18,18 @@ class Solution(object):
             curr = curr.next
 
         sz = len(nodes)
+
+        if n > sz:
+            return head
+
         target_idx = sz - n
 
-        if (n == 1) and (n == sz):
-            head = None
-        elif n == 1:
-            nodes[target_idx - 1].next = None
-        elif n == sz:
-            head = nodes[target_idx + 1]
+        if target_idx == 0:
+            head = nodes[target_idx].next
         else:
-            nodes[target_idx - 1].next = nodes[target_idx + 1]
+            nodes[target_idx - 1].next = nodes[target_idx].next
         return head
+
 
 def main():
     sol = Solution()
