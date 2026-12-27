@@ -18,9 +18,8 @@ class Solution(object):
         fast = dummy
         slow = dummy
 
-        while n > 0:
+        for _ in range(n):
             fast = fast.next
-            n -= 1
 
         while fast.next is not None:
             fast = fast.next
