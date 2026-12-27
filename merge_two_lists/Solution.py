@@ -4,7 +4,7 @@ class ListNode:
         self.next = next
 
 class Solution(object):
-    def merge_two_lists(self, l1: ListNode, l2: ListNode) -> ListNode:
+    def merge_two_lists(self, l1: ListNode | None, l2: ListNode | None) -> ListNode | None:
     # def merge_two_lists(self, l1, l2):
         """
         Given two sorted linked lists, merge them together
@@ -12,27 +12,22 @@ class Solution(object):
         """
 
         dummy = ListNode()
-        curr = dummy
-        while (l1 is not None) or (l2 is not None):
-            if (l1 is not None) and (l2 is not None):
-                if l1.val < l2.val:
-                    node = l1
-                    l1 = l1.next
-                    node.next = None
-                    curr.next = node
-                    curr = curr.next
-                else:
-                    node = l2
-                    l2 = l2.next
-                    node.next = None
-                    curr.next = node
-                    curr = curr.next
-            elif l1 is not None:
-                curr.next = l1
-                l1 = None
+        tail = dummy
+        while (l1 is not None) and (l2 is not None):
+            node: ListNode
+            if l1.val <= l2.val:
+                node = l1
+                l1 = l1.next
             else:
-                curr.next = l2
-                l2 = None
+                node = l2
+                l2 = l2.next
+
+            node.next = None
+            tail.next = node
+            tail = tail.next
+
+        tail.next = l1 if l1 is not None else l2
+
         return dummy.next
 
 def main():
