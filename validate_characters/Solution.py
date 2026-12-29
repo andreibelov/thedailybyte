@@ -1,4 +1,9 @@
 class Solution(object):
+    BR_PAIRS = {
+        '[': ']',
+        '(': ')',
+        '{': '}',
+    }
     def is_valid(self, s):
         """
         Given a string only containing the following
@@ -7,23 +12,15 @@ class Solution(object):
         :param s:
         :return:
         """
-        closing = {
-            ']': '[',
-            ')': '(',
-            '}': '{',
-        }
         stack = []
         for curr in s:
-            if curr in closing:
-                is_empty = not bool(stack)
-                if is_empty or (stack[-1] != closing[curr]):
+            if curr in self.BR_PAIRS:
+                stack.append(self.BR_PAIRS[curr])
+            else:
+                if (not stack) or (stack[-1] != curr):
                     return False
                 stack.pop()
-            else:
-                stack.append(curr)
-
-        is_empty = not bool(stack)
-        return is_empty
+        return not stack
 
 
 def main():
